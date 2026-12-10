@@ -52,6 +52,9 @@
     <h1>Automated Program Translation Research at KISP Lab, NUS</h1>
     
     <h2>Research Projects</h2>
+    <h3>A Star is Reborn: The PHP Interpreter Rewritten in Safe Rust (arXiv 2026)</h3>
+    <p>Authors: Tianyu Li, Bo Wang, Prateek Saxena, Umang Mathur</p>
+    <p>Abstract: Rewriting an interpreter in safe Rust eliminates native memory violations, but can preserve unintended accesses to the interpreted program’s logical memory. We introduce logical memory safety and formalize it with an abstract PHP machine. Guided by this model, we reimplement the PHP 5.0.0 engine in safe Rust and prove that a core PHP fragment refines the abstract machine, establishing logical memory safety for that fragment. The translation safely handles all 173 collected memory vulnerabilities affecting PHP 5.0.0, matches the C implementation on all functionality tests and evaluated real-world applications, and incurs an average runtime overhead of 15%.</p>
     <h3>Mostly Automatic Translation of Language Interpreters from C to Safe Rust (arxiv 2026)</h3>
     <p>Authors: Bo Wang, Brandon Paulsen, Joey Dodds, Daniel Kroening, Umang Mathur, Prateek Saxena</p>
     <p>Abstract: We present Reboot, a mostly-automatic technique that translates real-world interpreter programs from C to safe Rust. Using Reboot, we translated six interpreters ranging from 6k to 23k lines of C code to safe Rust, with each translation requiring only 1 to 11 brief user interventions. All translations pass 100% of the provided test suites and achieve 62%-92% pass rates on separately created validation tests. A security case study on mujs shows that memory vulnerabilities such as heap buffer overflows and use-after-free present in C are eliminated in the safe Rust translation.</p>
@@ -205,7 +208,7 @@ window._EH_ = {};
 window._EH_.tmpl_set_VS_default = (default_keys) => {
   return () => {
     console.log("set_VS_default", default_keys);
-    for (let paper of ["Reboot", "SynGuar", "DuoGlot", "TransMap", "C2Rust", "SKEL", "ACToR"]) {
+    for (let paper of ["PHP", "Reboot", "SynGuar", "DuoGlot", "TransMap", "C2Rust", "SKEL", "ACToR"]) {
       if (! default_keys.includes(paper)) {
         VSS_SET("paper", paper, false);
       } else {
@@ -230,7 +233,8 @@ window._EH_.set_VS_c2rust = window._EH_.tmpl_set_VS_default(["C2Rust"]);
 window._EH_.set_VS_skel = window._EH_.tmpl_set_VS_default(["SKEL"]);
 window._EH_.set_VS_actor = window._EH_.tmpl_set_VS_default(["ACToR"]);
 window._EH_.set_VS_reboot = window._EH_.tmpl_set_VS_default(["Reboot"]);
-window._EH_.set_VS_init = window._EH_.tmpl_set_VS_default(["Reboot", "ACToR", "SKEL"]);
+window._EH_.set_VS_php = window._EH_.tmpl_set_VS_default(["PHP"]);
+window._EH_.set_VS_init = window._EH_.tmpl_set_VS_default(["PHP", "Reboot", "ACToR"]);
 window._EH_.unfoldPost = function(e) {
   // e.preventDefault();
   // find paperkey of parent.
@@ -278,6 +282,9 @@ window._F_JSONML_MAIN = () => {
           ["div.my-diagram-cell.flex2",
             ["div.loc-cell-inner", "2k-20k LoC"]
           ],
+          ["div.my-diagram-cell",
+            ["div.loc-cell-inner", "20k-50k LoC"]
+          ],
         ],
         ["div.my-diagram-row",
           ["div.my-diagram-cell", 
@@ -300,6 +307,9 @@ window._F_JSONML_MAIN = () => {
           ],
           ["div.my-diagram-cell",
             ["div.work-cell-inner" + is_selected("Reboot"), {onclick: window._EH_.set_VS_reboot}, "Reboot", ["br"], "arxiv 2026"]
+          ],
+          ["div.my-diagram-cell",
+            ["div.work-cell-inner" + is_selected("PHP"), {onclick: window._EH_.set_VS_php}, "PHP → Rust", ["br"], "arXiv 2026"]
           ],
           // ["div.my-diagram-cell",
           //   ["div.work-cell-inner" + is_selected("Working"), {onclick: window._EH_.set_VS_working}, "Working on it!", ["br"], "..."]
@@ -443,6 +453,28 @@ window._F_JSONML_MAIN = () => {
           f_separator(),
           f_vspace(),
           ["accordwrap",
+            f_publication("PHP", "A Star is Reborn: The PHP Interpreter Rewritten in Safe Rust",
+              [
+                {link: "https://tianyuli12.github.io/", name: "Tianyu Li", is_cofirst: false},
+                {link: "https://halocore.github.io/", name: "Bo Wang", is_cofirst: false},
+                {link: "https://www.comp.nus.edu.sg/~prateeks/", name: "Prateek Saxena", is_cofirst: false},
+                {link: "https://www.comp.nus.edu.sg/~umathur/", name: "Umang Mathur", is_cofirst: false},
+              ],
+              [
+                {link: "https://arxiv.org/pdf/2611.32477", name: "Paper", type: "pdf"},
+                {link: "https://arxiv.org/abs/2611.32477", name: "arXiv", type: "arxiv"},
+              ],
+              "arXiv 2026",
+              f_nested_details("PHP",
+                ["Abstract", [
+                  "Rewriting an interpreter in safe Rust eliminates native memory violations, but can preserve unintended accesses to the interpreted program’s logical memory. We introduce logical memory safety and formalize it with an abstract PHP machine. Guided by this model, we reimplement the PHP 5.0.0 engine in safe Rust and prove that a core PHP fragment refines the abstract machine, establishing logical memory safety for that fragment. The translation safely handles all 173 collected memory vulnerabilities affecting PHP 5.0.0, matches the C implementation on all functionality tests and evaluated real-world applications, and incurs an average runtime overhead of 15%."]],
+              ),
+              f_carousel([
+                {link: "./static/images/php/logical-memory-safety.png", caption: "How a C use-after-free bug survives as an unintended PHP state access in safe Rust."},
+                {link: "./static/images/php/verification-scope.png", caption: "The overall protection scope of this paper, shown across the stages of PHP execution."},
+                {link: "./static/images/php/abstract-memory-state.png", caption: "An abstract PHP memory state: $x and $y alias the same VStore v1, while $o and $q refer through distinct VStores to the same object HStore h. The object property m is itself a VSlot pointing to v4."},
+              ])
+            ),
             f_publication("Reboot", "Mostly Automatic Translation of Language Interpreters from C to Safe Rust",
               [
                 {link: "https://halocore.github.io/", name: "Bo Wang", is_cofirst: false},

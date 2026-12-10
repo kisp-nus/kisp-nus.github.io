@@ -84,7 +84,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 900px;
+  min-width: 960px;
 }
 
 .loc-cell-inner {
@@ -113,12 +113,17 @@ body {
   --loc-accent: #3884ff;
 }
 
+.my-diagram-cell:nth-child(5) .loc-cell-inner {
+  --loc-accent: #2165cf;
+}
+
 .work-cell-inner {
   background-color: #e4e4e4;
   border-radius: 5px;
   padding: 5px;
   margin: 5px;
   font-weight: bold;
+  font-size: 0.9rem;
   flex: 1;
   white-space: nowrap;
 }
@@ -577,7 +582,7 @@ body {
 /* Add responsive font sizing */
 @media screen and (max-width: 768px) {
   .my-diagram {
-    min-width: 780px;
+    min-width: 900px;
   }
 
   #hero > .hero-body {
@@ -662,7 +667,7 @@ body {
 
 @media screen and (max-width: 480px) {
   .my-diagram {
-    min-width: 630px;
+    min-width: 720px;
   }
 
   .publication-title.paper-title {
